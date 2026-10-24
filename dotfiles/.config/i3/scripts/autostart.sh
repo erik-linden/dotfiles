@@ -43,9 +43,11 @@ run gnome-keyring-daemon --start --components=secrets
 # wrong settings.
 run dex --autostart --environment i3
 
-# No idle locking (on purpose, see NOTES.md): turn off X's screensaver,
-# which would otherwise start after 10 idle minutes and make xss-lock lock.
-xset s off
+# No idle locking (on purpose, see NOTES.md). xss-lock locks whenever X's
+# screensaver turns on, so turn off both things that turn it on after 10
+# idle minutes: the screensaver's own timer, and DPMS (monitor power
+# saving), which turns the screensaver on when it switches the monitor off.
+xset s off -dpms
 # Lock the screen before suspend
 run xss-lock --transfer-sleep-lock -- "$scripts/lock.sh"
 

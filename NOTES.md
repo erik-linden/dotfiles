@@ -62,6 +62,15 @@ Decisions, open questions and ideas for this setup. Newest first.
   a difference. SETUP.md section 2 sets the three settings that matter
   once (`color_theme`, `theme_background`, `vim_keys`); btop keeps them and
   fills in the rest.
+* **The screen still locked after 10 idle minutes**, from DPMS (monitor
+  power saving, on by default in Xorg). When DPMS switches the monitor off,
+  the X server also turns its screensaver on (Xorg's `DPMSSet`), even with
+  `xset s off`, and xss-lock locks on that. Found with a watcher: the lock
+  came from xss-lock with the screensaver timeout at 0 and no logind lock
+  request or suspend. autostart.sh now runs `xset s off -dpms`. Monitors
+  no longer turn themselves off on idle either; xss-lock can't tell the two
+  apart. (Laptops: xfce4-power-manager can turn DPMS back on; SETUP.md
+  already says to disable the screen turning off there.)
 
 ### 2026-10 round 20: second pass, hand-installed tools that apt can provide
 
