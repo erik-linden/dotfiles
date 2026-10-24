@@ -71,6 +71,12 @@ Decisions, open questions and ideas for this setup. Newest first.
   no longer turn themselves off on idle either; xss-lock can't tell the two
   apart. (Laptops: xfce4-power-manager can turn DPMS back on; SETUP.md
   already says to disable the screen turning off there.)
+* `~/.cache/i3-autostart.log` grew by ~7 MB a day: picom's Xlib printed
+  "ignoring invalid extension event 161" twice a second (seen in
+  VirtualBox; found by pausing each program until the log stopped).
+  autostart.sh filters that one line out of picom's output. The other
+  logs (polybar, workspace-names, Xorg, nvim, the user journal) were
+  checked and are quiet.
 
 ### 2026-10 round 20: second pass, hand-installed tools that apt can provide
 

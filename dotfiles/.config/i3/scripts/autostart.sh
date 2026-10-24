@@ -76,10 +76,13 @@ fi
 # On a real screen, also draw with the GPU and without tearing. Remote
 # desktops usually have no OpenGL, so they get picom's defaults (CPU, no vsync).
 # These flags override backend/vsync in picom.conf.
+# In some VMs (VirtualBox) Xlib inside picom prints "ignoring invalid
+# extension event" twice a second; that line is left out of this log.
+picom_filter() { grep --line-buffered -v 'Xlib: *ignoring invalid extension event' >&2; }
 if [ "$profile" = remote ]; then
-    run picom
+    run picom 2> >(picom_filter)
 else
-    run picom --backend glx --vsync
+    run picom --backend glx --vsync 2> >(picom_filter)
 fi
 
 # --- Physical machines ---------------------------------------------------
