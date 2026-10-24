@@ -63,10 +63,16 @@ run numlockx on
 # apt's unclutter-xfixes doesn't start by itself.
 run unclutter --timeout 1 --ignore-scrolling
 
-# Wallpaper, solid background color as fallback
+# Wallpaper, or the background color (bg0) without one. picom only shows a
+# background image, not a color set with xsetroot (that shows as black),
+# so the color is set as a one-pixel image.
 wallpaper="$HOME/Pictures/wallpaper.jpg"
 if [ -f "$wallpaper" ] && command -v feh >/dev/null; then
     feh --no-fehbg --bg-fill "$wallpaper"
+elif command -v feh >/dev/null && command -v convert >/dev/null; then
+    background=$(mktemp --suffix=.png)
+    convert -size 1x1 xc:"#1d2021" "$background" && feh --no-fehbg --bg-tile "$background"
+    rm -f "$background"
 else
     xsetroot -solid "#1d2021"
 fi
