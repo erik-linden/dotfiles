@@ -564,6 +564,18 @@ sudo usermod -aG docker $USER
 docker run hello-world
 ```
 
+**Claude desktop app** (Anthropic's apt package, `claude-desktop`). Like
+Chrome (section 9) it can't detect the keyring under i3, and then doesn't
+save the login: you'd sign in again after every restart. A local copy of
+its launcher adds the same flag (redo it if an update changes the
+launcher):
+
+```bash
+mkdir -p ~/.local/share/applications
+sed 's|^Exec=claude-desktop|Exec=claude-desktop --password-store=gnome-libsecret|' \
+    /usr/share/applications/com.anthropic.Claude.desktop > ~/.local/share/applications/com.anthropic.Claude.desktop
+```
+
 **Fiji** (updates itself inside its folder, so it must be in your home).
 Without internet it is in the offline bundle (section 5).
 ```bash

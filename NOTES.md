@@ -77,6 +77,11 @@ Decisions, open questions and ideas for this setup. Newest first.
   autostart.sh filters that one line out of picom's output. The other
   logs (polybar, workspace-names, Xorg, nvim, the user journal) were
   checked and are quiet.
+* **Claude desktop forgot its login at every restart**: its log says
+  `safeStorage … backend=basic_text — session will not persist`. Chromium
+  (Electron) only uses the keyring on desktops it recognizes, not i3, the
+  same as Chrome. SETUP.md section 10 makes a local launcher with
+  `--password-store=gnome-libsecret`, like Chrome's (section 9).
 
 ### 2026-10 round 20: second pass, hand-installed tools that apt can provide
 
