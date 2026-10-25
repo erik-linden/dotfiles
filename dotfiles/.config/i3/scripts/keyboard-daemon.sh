@@ -1,39 +1,23 @@
 #!/usr/bin/env bash
-# Keep caps lock as ctrl and § as ~. The settings get lost when a keyboard is
-# plugged in (or a remote desktop session reconnects), so re-apply them.
+# The § key types ~ (Shift+§ still types ½). X resets the mapping when a
+# keyboard is plugged in, so this checks every 3 seconds and applies it
+# again. (Caps lock as Ctrl is a system setting, see docs/SETUP.md.)
+# Over ThinLinc it has no effect: the client sends its own keys.
 
-# Ensure only one instance of the script is running
+# Only one copy
 LOCKFILE="${XDG_RUNTIME_DIR:-/tmp}/keyboard-daemon.lock"
-if [ -f "$LOCKFILE" ]; then
-    if kill -0 "$(cat "$LOCKFILE")" 2>/dev/null; then
-        echo "Script is already running. Exiting."
-        exit 1
-    else
-        echo "Removing stale lock file."
-        rm -f "$LOCKFILE"
-    fi
+if [ -f "$LOCKFILE" ] && kill -0 "$(cat "$LOCKFILE")" 2>/dev/null; then
+    echo "keyboard-daemon.sh is already running"
+    exit 1
 fi
-echo $$ > "$LOCKFILE"
-
-cleanup() {
-    echo "Keyboard daemon shutting down..."
-    rm -f "$LOCKFILE"
-    exit 0
-}
-trap cleanup SIGINT SIGTERM
+echo $$ >"$LOCKFILE"
+trap 'rm -f "$LOCKFILE"; exit 0' INT TERM
 
 while true; do
-    # Give the x-server time to start
-    sleep 3
-
-    # Check if caps lock (0x42) is already set to control
-    if ! xmodmap | grep -q "Control_L (0x42)"; then
-        echo "Setting caps lock to control and § key to tilde."
-
-        # Set caps lock to control
-        setxkbmap -option ctrl:nocaps
-
-        # Set the § key to be a tilde
-        xmodmap -e "keycode 49 = asciitilde"
+    # keycode 49 is the § key on Nordic keyboards (` on US ones)
+    if ! xmodmap -pke | grep -q '^keycode  49 = asciitilde onehalf'; then
+        echo "keyboard-daemon.sh: § types ~"
+        xmodmap -e "keycode 49 = asciitilde onehalf"
     fi
+    sleep 3
 done

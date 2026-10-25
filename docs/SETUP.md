@@ -400,16 +400,19 @@ set_color ManualAlignmentRangeColor 80,73,69      # bg5
 
 **Keyboard layout.** GNOME keeps its own layout setting, but i3 gets the
 system's X default (`us` if Ubuntu was installed with an English keyboard).
-Set the system default to Swedish once; this also covers the login screen.
-`keyboard-daemon.sh` adds caps lock as Ctrl and § as ~ on top of it:
+Set the system default to Swedish, with caps lock as Ctrl, once. Every
+keyboard gets it, also ones plugged in later, and so do the login screen
+and the text consoles. (`keyboard-daemon.sh`, started by `autostart.sh`,
+adds § as ~ on top.)
 
 ```bash
 # (localectl can't do this on Ubuntu/Debian; the setting lives in this file)
-sudo sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="se"/' /etc/default/keyboard
+sudo sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="se"/; s/^XKBOPTIONS=.*/XKBOPTIONS="ctrl:nocaps"/' /etc/default/keyboard
 ```
 
-Takes effect after a reboot. Check with `setxkbmap -query`. Over a remote
-desktop, the client's layout may decide instead.
+Takes effect after a reboot. Check with `setxkbmap -query` (layout `se`,
+options `ctrl:nocaps`). Over ThinLinc none of this applies: the client
+sends its own keys, so caps lock and § work as the Windows side decides.
 
 **Font size.** All of i3, polybar, rofi, dunst and kitty scale with
 `Xft.dpi` in `~/.Xresources` (96 = 100%). The sizes in the individual

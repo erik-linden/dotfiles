@@ -62,6 +62,15 @@ Decisions, open questions and ideas for this setup. Newest first.
   a difference. SETUP.md section 2 sets the three settings that matter
   once (`color_theme`, `theme_background`, `vim_keys`); btop keeps them and
   fills in the rest.
+* **Keyboard remaps**: caps lock as Ctrl is now a system setting
+  (`XKBOPTIONS="ctrl:nocaps"` in `/etc/default/keyboard`, SETUP.md
+  section 6), which every keyboard gets, also when plugged in later, and
+  the login screen and consoles too. keyboard-daemon.sh only maps § to ~
+  (Shift+§ keeps ½): no layout or XKB option does that, and a custom XKB
+  file would mean editing files that xkb-data updates overwrite. It
+  applies the mapping at start and checks every 3 s. It runs on all
+  profiles, since VMs count as remote and it works there. Neither remap
+  works over ThinLinc (see Open questions).
 * **The screen still locked after 10 idle minutes**, from DPMS (monitor
   power saving, on by default in Xorg). When DPMS switches the monitor off,
   the X server also turns its screensaver on (Xorg's `DPMSSet`), even with
@@ -604,7 +613,6 @@ then the bundle (nvim, fzf, starship, uv...). Then `./copy_to_home.py`.
 - [ ] picom runs (tested before): GTK menus/tooltips have no black corners, and no shadows or fades
 - [ ] `Alt+Return` opens kitty with fish, font and colors right
 - [ ] `Super+...` bindings get through the remote desktop client at all?
-- [ ] Caps lock acts as Ctrl over the remote desktop
 - [ ] tmux: `Ctrl+a Space` menu
 - [ ] `z <part of a dir name>` after cd'ing around a bit
 - [ ] `Alt+d`, `Super+x` (power menu), `Super+e` (files) in rofi
@@ -619,7 +627,7 @@ then the bundle (nvim, fzf, starship, uv...). Then `./copy_to_home.py`.
 - [ ] `Alt+y` opens CopyQ; earlier copies are there; `Alt+x` opens the power menu
 - [ ] Font sizes OK; `xrdb -query | grep dpi` shows 96; try 108 or 120 to compare
 - [ ] GTK dark mode (open a file dialog, e.g. in Chrome)
-- [ ] Caps lock as Ctrl in ThinLinc, and whether Windows' caps lock state gets out of sync
+- [ ] On a physical machine: caps lock is Ctrl, also on a keyboard plugged in later; § types ~ again within 3 s
 - [ ] `git mergetool` opens kdiff3 without prompts
 
 ## Open questions
@@ -637,11 +645,10 @@ then the bundle (nvim, fzf, starship, uv...). Then `./copy_to_home.py`.
   for sending system keys (Alt+Tab etc.) to the remote machine, but it caused
   problems with the mouse back button. With the Eclipse keymap the Alt
   conflicts are fewer than first thought, so staying on Alt is reasonable.
-* **Caps lock over the remote desktop:** `keyboard-daemon.sh` remaps it on
-  the Linux side, which may not work through the remote desktop. If it
-  doesn't, remap on the Windows side instead (PowerToys Keyboard Manager,
-  Caps Lock → Ctrl). The client then sends a real Ctrl, which works
-  everywhere, including the remote desktop.
+* **Caps lock and § over ThinLinc:** Linux-side remaps don't work there
+  (tested): the Windows client sends its own keys. Only a Windows-side
+  remap would help (PowerToys Keyboard Manager, or a registry key map),
+  and the Windows machine is locked down. Treated as a lost cause.
 
 ## Ideas, not done yet
 

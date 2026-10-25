@@ -54,7 +54,7 @@ run xss-lock --transfer-sleep-lock -- "$scripts/lock.sh"
 # Clipboard history (open with Alt+y)
 run copyq
 
-# Caps lock as ctrl, § as ~
+# § types ~ (also in VMs; caps lock as Ctrl is a system setting, docs/SETUP.md)
 "$scripts/keyboard-daemon.sh" &
 
 run numlockx on
