@@ -40,6 +40,14 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
     command = "silent! checktime",
 })
 
+-- No progress bar escape codes (OSC 9;4, sent while e.g. language servers
+-- work) in kitty: kitty 0.32 (apt) shows them as desktop notifications
+-- ("4;1;0") instead of a progress bar. (pcall: the group only exists in a
+-- terminal, from Neovim 0.12.)
+if vim.env.KITTY_WINDOW_ID then
+    pcall(vim.api.nvim_clear_autocmds, { group = "nvim.progress" })
+end
+
 -- Equalize splits when the terminal (i3 window) is resized
 vim.api.nvim_create_autocmd("VimResized", {
     group = group,
