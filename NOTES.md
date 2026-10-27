@@ -33,6 +33,15 @@ Decisions, open questions and ideas for this setup. Newest first.
 
 ## Decisions
 
+### 2026-10 round 22: glow for markdown in the terminal
+
+* **glow** shows markdown files formatted (`glow -p README.md` pages
+  through less). Not in apt, so it's hand-installed like fzf: a single
+  program in `~/.local/bin`, from GitHub's newest release (SETUP.md
+  section 5) or the offline bundle. Chosen after trying rich-cli, which
+  pins rich 12 and can't draw tables, and glow's snap, which scrolled
+  oddly.
+
 ### 2026-10 round 21: fixes from a review of the whole repo
 
 * **Login bash shells** (e.g. ssh to one of these machines) had no

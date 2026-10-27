@@ -13,8 +13,8 @@
 #   ~/.local/opt/nvim                       Neovim
 #   ~/.local/opt/Fiji                       Fiji
 #   ~/.local/bin                            links to nvim and fiji, and the
-#                                           single-file fzf, starship,
-#                                           tree-sitter, uv, uvx
+#                                           single-file fzf, glow,
+#                                           starship, tree-sitter, uv, uvx
 #   ~/.local/share/fonts/JetBrainsMono      font
 #   ~/.local/share/nvim                     Neovim plugins, parser sources, and
 #                                           the parsers, built here (needs a
@@ -38,6 +38,11 @@ fi
 
 if have fzf-linux_amd64.tar.gz; then
     tar xzf fzf-linux_amd64.tar.gz -C "$bin" fzf
+fi
+
+if have glow-linux_x86_64.tar.gz; then
+    # (inside a folder named after the version)
+    tar xzf glow-linux_x86_64.tar.gz -C "$bin" --strip-components=1 --wildcards '*/glow'
 fi
 
 if have starship.tar.gz; then
@@ -127,7 +132,7 @@ fi
 
 echo
 echo "Done. Make sure $bin is on PATH (log out and in again if it was just created)."
-for cmd in nvim fzf starship tree-sitter uv pixi; do
+for cmd in nvim fzf glow starship tree-sitter uv pixi; do
     if command -v "$cmd" >/dev/null; then
         printf '  %-12s %s\n' "$cmd" "$("$cmd" --version 2>/dev/null | head -n1)"
     fi

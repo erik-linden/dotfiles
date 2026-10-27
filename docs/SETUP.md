@@ -8,8 +8,8 @@ internet** (for example one that only reaches internal package mirrors) say so.
 
 1. **apt**, if the Ubuntu version is new enough. Without internet, through
    the apt mirror.
-2. **Tools that apt doesn't have, or has too old** (Neovim, fzf, starship,
-   tree-sitter, uv, pixi, Rust, the font; also Fiji), section 5. With
+2. **Tools that apt doesn't have, or has too old** (Neovim, fzf, glow,
+   starship, tree-sitter, uv, pixi, Rust, the font; also Fiji), section 5. With
    internet, each tool's own installer. Without internet, the **offline
    bundle**: one script downloads everything on a machine with internet,
    another installs it on the machine without. (Rust without internet comes
@@ -23,7 +23,7 @@ in your home folder, without sudo:
    so the paths match its documentation: pixi (`~/.pixi/bin`), uv
    (`~/.local/bin`), rustup (`~/.cargo`).
    The offline bundle uses the same places.
-2. Otherwise, a **single file** (fzf, starship, tree-sitter, bazel) goes
+2. Otherwise, a **single file** (fzf, glow, starship, tree-sitter, bazel) goes
    straight into `~/.local/bin`, which `.profile` puts on `PATH`,
 3. and a **folder** (Neovim, Fiji) goes into `~/.local/opt/<name>`,
    with a link to its executable in `~/.local/bin`. Updating means replacing
@@ -208,8 +208,9 @@ files on the machine, run `./copy_to_repo.py` and check `git diff`.
 ## 5. Tools that apt doesn't have, or has too old
 
 Neovim 0.11+ (apt: 0.9), fzf 0.48+ (apt: 0.44; fish needs
-0.48), starship, tree-sitter (builds Neovim's parsers), uv, pixi, Rust and
-the JetBrains Mono Nerd Font. All go into your home folder, no sudo. (Fiji is
+0.48), glow (shows markdown files formatted: `glow -p README.md`),
+starship, tree-sitter (builds Neovim's parsers), uv, pixi, Rust and the
+JetBrains Mono Nerd Font. All go into your home folder, no sudo. (Fiji is
 in section 10; without internet, the bundle below has it too.) The dotfiles
 already put them on `PATH`, so the installers are told not to edit
 `.bashrc`, `.profile` or the fish config.
@@ -232,6 +233,11 @@ ln -sf ~/.local/opt/nvim/bin/nvim ~/.local/bin/nvim
 # fzf (the release file's name has the version in it, so ask GitHub for it)
 curl -fL "$(curl -fsSL https://api.github.com/repos/junegunn/fzf/releases/latest \
     | grep -o 'https://[^"]*linux_amd64\.tar\.gz')" | tar xz -C ~/.local/bin fzf
+
+# glow (the same; inside the archive, the program is in a versioned folder)
+curl -fL "$(curl -fsSL https://api.github.com/repos/charmbracelet/glow/releases/latest \
+    | grep -o 'https://[^"]*Linux_x86_64\.tar\.gz' | head -n1)" \
+    | tar xz -C ~/.local/bin --strip-components=1 --wildcards '*/glow'
 
 # starship
 curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
@@ -267,7 +273,7 @@ On a Linux x86_64 machine **with internet** (with the dotfiles repo cloned):
 scripts/fetch-offline-bundle.sh ~/dotfiles-bundle
 ```
 
-This downloads Neovim, fzf, starship, tree-sitter, uv, pixi, the font,
+This downloads Neovim, fzf, glow, starship, tree-sitter, uv, pixi, the font,
 Fiji, all Neovim plugins (`nvim-data.tar.gz`), and the source code of the
 treesitter parsers (`parser-sources.tar.gz`). It needs no compiler, and
 works on any Linux. It is about 0.85 GB, most of it Fiji; delete the files
