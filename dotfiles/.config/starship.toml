@@ -154,7 +154,8 @@ Void = " "
 Windows = "󰍲 "
 
 [package]
-symbol = "󰏗 "
+# Not shown: the version of the project you are in is rarely of interest
+disabled = true
 
 [perl]
 symbol = " "

@@ -33,6 +33,21 @@ Decisions, open questions and ideas for this setup. Newest first.
 
 ## Decisions
 
+### 2026-10 round 23: desktop wishlist
+
+* glow theme: `.config/glow/gruvbox-material-dark.json`, made from glamour's
+  dark.json. Text colors are ANSI numbers (follow kitty); code highlighting
+  needs hex, taken from the palette. glow reads the style only from its
+  config or `--style` (not `GLAMOUR_STYLE`), and its config has no `~`
+  expansion, so a fish function and a bash alias pass `--style` instead of
+  tracking glow.yml (the same stance as btop.conf).
+* polybar: workspace buttons are blocks with a gap (`bg1` background, `bg5`
+  underline); the other-monitor one has a grey underline.
+* workspace-names.py: one length limit (30) for all workspaces, so buttons
+  don't move on focus change. A kitty window with only a shell is named
+  after its folder's last part (from the title fish sets).
+* starship: `[package]` disabled.
+
 ### 2026-10 round 22: glow for markdown in the terminal
 
 * **glow** shows markdown files formatted (`glow -p README.md` pages

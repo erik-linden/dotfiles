@@ -134,6 +134,9 @@ export PATH="$HOME/.pixi/bin:$PATH"
 # less: keep colors in piped text, quit if it fits on one screen
 export LESS=-FR
 
+# glow: markdown in the terminal, in the repo's color theme
+alias glow='glow --style ~/.config/glow/gruvbox-material-dark.json'
+
 # bat: syntax highlighting for files, --help output (`h <command>`), man pages.
 # The "ansi" theme uses the terminal's colors.
 if command -v bat >/dev/null; then

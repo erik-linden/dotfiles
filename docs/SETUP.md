@@ -441,8 +441,8 @@ twice.
 **Workspace names** come from their windows, e.g. `3 vim init.lua |
 firefox`: `~/.config/i3/scripts/workspace-names.py`, started by the i3
 config, renames them as windows open, close or change title. It needs
-`python3-i3ipc` (installed above). The naming rules are at the top of the
-script.
+`python3-i3ipc` (installed above). A terminal that only runs a shell is
+named after the shell's folder. The naming rules are at the top of the script.
 
 **Power settings (laptop):** run `xfce4-power-manager-settings`. Disable the
 screen turning off and enable "Handle screen brightness keys".

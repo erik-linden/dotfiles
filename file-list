@@ -9,6 +9,7 @@
 .config/fish/config.fish
 .config/fish/functions/fish_mode_prompt.fish
 .config/fish/functions/fish_user_key_bindings.fish
+.config/fish/functions/glow.fish
 .config/fish/functions/h.fish
 .config/fish/functions/rcd.fish
 .config/fish/functions/up-or-search.fish

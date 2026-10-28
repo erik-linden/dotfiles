@@ -2,9 +2,8 @@
 """Name each i3 workspace after its windows, e.g. "3 vim init.lua | firefox".
 
 Started by the i3 config (exec_always). It listens to i3 and renames the
-workspaces whenever a window opens, closes, moves or changes its title, and
-when the focus moves to another workspace (the focused one gets a longer
-name). The number stays at the front, so `workspace number 3` still works.
+workspaces whenever a window opens, closes, moves or changes its title.
+The number stays at the front, so `workspace number 3` still works.
 
 Needs python3-i3ipc (apt). It stops by itself when i3 restarts or exits;
 exec_always then starts a new one.
@@ -37,12 +36,14 @@ except ImportError:
 # fish sets kitty's title: the command line (its first 20 characters) and
 # the shell's folder, e.g. "btop ~", or just the folder when nothing runs.
 # Nautilus's title is the folder it shows.
+# A kitty window that is only a shell is named after the shell's folder.
 TITLE_RULES = [
     ("kitty", r"^nvim (.+) \(.*\)$", r"vim \1"),    # vim and the file
     ("kitty", r"^nvim +\((.*)\)$", r"vim \1"),      # vim and the folder
     ("kitty", r"^n?vim\b", "vim"),                  # vim before it set a title
     ("kitty", r"^(btop|htop|ranger)\b", r"\1"),
     ("kitty", r"^ssh (\S+)", r"ssh \1"),            # ssh and the host
+    ("kitty", r"^(?=[~/])(?:\S*/)?([^/\s]+)$", r"\1"),  # a folder: its last part
     (r"^org\.gnome\.Nautilus$", r"^(.+)$", r"files \1"),
 ]
 
@@ -59,8 +60,7 @@ CLASS_RULES = [
 SEPARATOR = " | "
 
 # Names longer than this (without the number) are cut and end in "…"
-MAX_LENGTH_FOCUSED = 40
-MAX_LENGTH_OTHER = 25
+MAX_LENGTH = 30
 
 
 def window_name(window):
@@ -94,7 +94,7 @@ def windows_in(container):
         yield from windows_in(child)
 
 
-def workspace_name(workspace, focused):
+def workspace_name(workspace):
     """The full name for a workspace: its number, then its windows."""
     names = []
     for window in windows_in(workspace):
@@ -103,9 +103,8 @@ def workspace_name(workspace, focused):
             names.append(name)
 
     summary = SEPARATOR.join(names)
-    max_length = MAX_LENGTH_FOCUSED if focused else MAX_LENGTH_OTHER
-    if len(summary) > max_length:
-        summary = summary[: max_length - 1].rstrip() + "…"
+    if len(summary) > MAX_LENGTH:
+        summary = summary[: MAX_LENGTH - 1].rstrip() + "…"
 
     # i3 names are quoted in the rename command: drop quotes and backslashes
     summary = summary.replace('"', "").replace("\\", "")
@@ -123,13 +122,10 @@ def update(i3, event=None, dry_run=False):
     """Rename every workspace whose name should change."""
     try:
         tree = i3.get_tree()
-        focused = tree.find_focused()
-        focused_workspace = focused.workspace() if focused else None
         for workspace in tree.workspaces():
             if workspace.num < 0:  # a workspace without a number: leave it
                 continue
-            is_focused = focused_workspace is not None and workspace.id == focused_workspace.id
-            new = workspace_name(workspace, is_focused)
+            new = workspace_name(workspace)
             if dry_run:
                 print(new)
             elif new != workspace.name:
@@ -152,7 +148,6 @@ def main():
     i3.on(i3ipc.Event.WINDOW_MOVE, update)
     i3.on(i3ipc.Event.WINDOW_TITLE, update)
     i3.on(i3ipc.Event.WINDOW_FLOATING, update)
-    i3.on(i3ipc.Event.WORKSPACE_FOCUS, update)
     i3.on(i3ipc.Event.WORKSPACE_INIT, update)
     i3.on(i3ipc.Event.WORKSPACE_MOVE, update)
     i3.main()  # returns when i3 restarts or exits
