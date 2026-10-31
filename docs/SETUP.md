@@ -125,17 +125,17 @@ The desktop itself (i3, polybar...) is installed in section 6.
 # Terminal tools
 #   bat: colored file viewer, also for --help and man pages, btop: system
 #   monitor, curl: downloads, expect: provides `unbuffer`, fd-find: fast
-#   `find` (command `fdfind`, linked as `fd` below; used by fzf-lua), fish:
-#   the shell, git-delta: nicer git diffs, jq: query and pretty-print JSON,
-#   kitty: terminal, ripgrep: fast grep (`rg`, used by fzf and nvim), tmux:
-#   terminal multiplexer, tree: directory tree, unzip: for the yazi download
-#   in section 5, xclip: clipboard for tmux, zoxide: `z` to jump to
-#   directories
-sudo apt install bat btop curl expect fd-find fish git-delta jq kitty ripgrep tmux tree unzip xclip zoxide
-
-# Optional, for yazi's previews: poppler-utils (PDF), ffmpeg (video),
-# imagemagick (SVG, HEIC), 7zip (archives)
-sudo apt install poppler-utils ffmpeg imagemagick 7zip
+#   `find` (command `fdfind`, linked as `fd` below; used by fzf-lua), ffmpeg:
+#   video (yazi's video previews), fish: the shell, git-delta: nicer git
+#   diffs, imagemagick: `convert` to convert and resize images (version 6
+#   here; yazi's HEIC/AVIF previews need the `magick` command of version 7),
+#   jq: query and pretty-print JSON, kitty: terminal,
+#   poppler-utils: PDF tools (yazi's PDF previews, `pdftotext`), ripgrep:
+#   fast grep (`rg`, used by fzf and nvim), tmux: terminal multiplexer, tree:
+#   directory tree, unzip: for the yazi download in section 5, xclip:
+#   clipboard for tmux, 7zip: zip, 7z and other archives (yazi lists and
+#   unpacks them with it), zoxide: `z` to jump to directories
+sudo apt install bat btop curl expect fd-find ffmpeg fish git-delta imagemagick jq kitty poppler-utils ripgrep tmux tree unzip xclip 7zip zoxide
 
 # Ubuntu calls bat `batcat` and fd `fdfind` (the names were taken); make
 # `bat` and `fd` work too
