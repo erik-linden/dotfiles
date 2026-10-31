@@ -159,6 +159,17 @@ Press `,` and wait: a popup lists all leader mappings (`,s` search, `,g` git).
 | `cc` / `cd` | Copy the file's path / its folder's path |
 | `q` / `Q` | Quit (`y` stays in the folder) / quit without that |
 
+## feh (images)
+
+`?` shows feh's keys. Not obvious (`.config/feh/buttons`):
+
+| Keys | Action |
+|---|---|
+| Mouse wheel | Zoom |
+| `Ctrl` + wheel, or `n` / `p` | Next / previous image |
+| Drag with the left button | Pan |
+| Middle button: click / drag | Back to 100% zoom / zoom |
+
 ## Known conflicts
 
 * **`Alt` belongs to i3.** PyCharm's Eclipse keymap uses `Alt+Shift+<letter>`;

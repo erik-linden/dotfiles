@@ -64,6 +64,8 @@ Decisions, open questions and ideas for this setup. Newest first.
   now the default, set by a SETUP.md step (`xdg-mime default`, not a tracked
   mimeapps.list, which other programs rewrite). imagemagick stays: `convert`
   and `montage`.
+* feh: `.config/feh/buttons` makes the wheel zoom and Ctrl+wheel change
+  image (the default is the reverse).
 * yazi git status: `.config/yazi/{yazi.toml,init.lua,theme.toml}` use the
   git plugin (`ya pkg add yazi-rs/plugins:git`, a SETUP.md step; the offline
   bundle has the plugin folder from the newest commit, copied by
