@@ -131,8 +131,10 @@ esac
 export PATH="$HOME/.pixi/bin:$PATH"
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-# less: keep colors in piped text, quit if it fits on one screen
-export LESS=-FR
+# less: keep colors in piped text (-R), quit if it fits on one screen (-F),
+# leave the text on screen when quitting (-X), don't wrap long lines (-S;
+# scroll sideways with the arrow keys). Git adds nothing when LESS is set.
+export LESS=-FRXS
 
 # glow: markdown in the terminal, in the repo's color theme
 alias glow='glow --style ~/.config/glow/gruvbox-material-dark.json'

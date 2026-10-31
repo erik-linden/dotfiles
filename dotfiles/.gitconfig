@@ -10,19 +10,15 @@
 	# Show diffs with delta (apt: git-delta), or plain less if it isn't
 	# installed. To go back to plain git, remove this line and the
 	# diffFilter line under [interactive].
-	pager = "if command -v delta >/dev/null; then delta; else less -FRX; fi"
+	pager = "if command -v delta >/dev/null; then delta; else less; fi"
 [pager]
 	# The graph aliases (git lg / git ll, also with -p): delta can't read
 	# diffs drawn inside a --graph (every line starts with "| "), so these
 	# use git's own diff-highlight instead, which can. It marks the changed
 	# words in reverse video. (The script comes with Ubuntu's git package;
 	# without it, e.g. on installs without docs, plain less.)
-	# less -FRX is what git runs by default: -F quits at once if the output
-	# fits on one screen, -X leaves it on screen when the pager exits (without
-	# -X, less clears it), -R keeps colors. $LESS is -FR (config.fish), which
-	# would drop the -X. (delta starts its own less with the same effect.)
-	lg = "f=/usr/share/doc/git/contrib/diff-highlight/diff-highlight; if [ -r $f ]; then perl $f | less -FRX; else less -FRX; fi"
-	ll = "f=/usr/share/doc/git/contrib/diff-highlight/diff-highlight; if [ -r $f ]; then perl $f | less -FRX; else less -FRX; fi"
+	lg = "f=/usr/share/doc/git/contrib/diff-highlight/diff-highlight; if [ -r $f ]; then perl $f | less; else less; fi"
+	ll = "f=/usr/share/doc/git/contrib/diff-highlight/diff-highlight; if [ -r $f ]; then perl $f | less; else less; fi"
 [init]
 	defaultBranch = main
 # Named colors come from the terminal's palette

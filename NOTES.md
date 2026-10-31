@@ -47,6 +47,11 @@ Decisions, open questions and ideas for this setup. Newest first.
   don't move on focus change. A kitty window with only a shell is named
   after its folder's last part (from the title fish sets).
 * starship: `[package]` disabled.
+* `LESS=-FRXS` (was `-FR`): `-X` so short output stays on screen after
+  quitting (the missing X is why `git lg` output vanished), `-S` so long
+  lines are cut instead of wrapped. Costs: with `-X` the mouse wheel scrolls
+  kitty's scrollback, not the text in less; with `-S` wrapped text needs the
+  arrow keys.
 
 ### 2026-10 round 22: glow for markdown in the terminal
 

@@ -18,10 +18,12 @@ fish_add_path -g ~/.pixi/bin
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
-# less: keep colors in piped text (-R), and quit right away if it all fits on
-# one screen (-F). Use `--color=always` or `unbuffer cmd` for programs that
-# turn colors off when piped.
-set -gx LESS -FR
+# less: keep colors in piped text (-R), quit right away if it all fits on one
+# screen (-F), leave the text on screen when quitting (-X), don't wrap long
+# lines (-S; scroll sideways with the arrow keys). Git adds nothing when LESS
+# is set. Use `--color=always` or `unbuffer cmd` for programs that turn colors
+# off when piped.
+set -gx LESS -FRXS
 
 # bat (apt: bat, linked as ~/.local/bin/bat): syntax highlighting for files,
 # --help output (`h <command>`) and man pages. "ansi" uses the terminal's colors.
