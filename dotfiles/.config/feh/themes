@@ -1,0 +1,6 @@
+# feh options. A theme named after the program is used every time feh runs
+# without -T, so these apply to all image windows (from yazi, Nautilus or the
+# terminal). Options on the command line still win.
+# --scale-down: fit big images in the window, --image-bg: the background
+# around images and behind transparent parts
+feh --scale-down --image-bg black

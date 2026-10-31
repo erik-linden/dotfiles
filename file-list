@@ -27,6 +27,7 @@
 .config/qt5ct/
 .local/share/applications/feh-folder.desktop
 .config/feh/buttons
+.config/feh/themes
 
 # Terminal and tools
 .config/kitty/kitty.conf
