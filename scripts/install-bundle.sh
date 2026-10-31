@@ -15,6 +15,7 @@
 #   ~/.local/bin                            links to nvim and fiji, and the
 #                                           single-file fzf, glow,
 #                                           yazi, ya, starship, tree-sitter, uv, uvx
+#   ~/.config/yazi/plugins/git.yazi         yazi's git plugin
 #   ~/.local/share/fonts/JetBrainsMono      font
 #   ~/.local/share/nvim                     Neovim plugins, parser sources, and
 #                                           the parsers, built here (needs a
@@ -52,6 +53,13 @@ if have yazi-linux-musl.zip; then
     else
         echo "    unzip missing (sudo apt install unzip), yazi not installed."
     fi
+fi
+
+if have yazi-git-plugin.tar.gz; then
+    # (the folder git.yazi; yazi loads plugins from here)
+    mkdir -p "$HOME/.config/yazi/plugins"
+    rm -rf "$HOME/.config/yazi/plugins/git.yazi"
+    tar xzf yazi-git-plugin.tar.gz -C "$HOME/.config/yazi/plugins"
 fi
 
 if have starship.tar.gz; then

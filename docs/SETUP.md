@@ -275,9 +275,6 @@ curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBra
 fc-cache -f
 ```
 
-yazi's git plugin is the one part that isn't in the offline bundle (`ya pkg`
-needs GitHub). Without it yazi works, without the git status signs.
-
 Neovim installs its plugins on the first start (the versions in
 `lazy-lock.json`), then downloads and builds the treesitter parsers in the
 background (needs `tree-sitter` and a C compiler). Later: `:Lazy update`
@@ -292,7 +289,8 @@ On a Linux x86_64 machine **with internet** (with the dotfiles repo cloned):
 scripts/fetch-offline-bundle.sh ~/dotfiles-bundle
 ```
 
-This downloads Neovim, fzf, glow, yazi, starship, tree-sitter, uv, pixi, the font,
+This downloads Neovim, fzf, glow, yazi (and its git plugin), starship,
+tree-sitter, uv, pixi, the font,
 Fiji, all Neovim plugins (`nvim-data.tar.gz`), and the source code of the
 treesitter parsers (`parser-sources.tar.gz`). It needs no compiler, and
 works on any Linux. It is about 0.85 GB, most of it Fiji; delete the files

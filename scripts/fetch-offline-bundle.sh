@@ -48,6 +48,22 @@ fetch "$gh/prefix-dev/pixi/releases/latest/download/pixi-x86_64-unknown-linux-mu
 fetch "$gh/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz" JetBrainsMono.tar.xz
 fetch https://downloads.imagej.net/fiji/latest/fiji-latest-linux64-jdk.zip fiji-linux64.zip
 
+# --- yazi's git plugin ---------------------------------------------------------
+# One folder of the yazi-rs/plugins repo (what `ya pkg add yazi-rs/plugins:git`
+# would put in ~/.config/yazi/plugins). The newest version, to go with the
+# newest yazi above.
+echo "==> yazi git plugin"
+plugins=$(mktemp -d)
+if git clone --quiet --depth 1 https://github.com/yazi-rs/plugins "$plugins/plugins" \
+    && tar czf yazi-git-plugin.tar.gz -C "$plugins/plugins" git.yazi; then
+    :
+else
+    echo "    FAILED: yazi-git-plugin.tar.gz"
+    failed+=(yazi-git-plugin.tar.gz)
+    rm -f yazi-git-plugin.tar.gz
+fi
+rm -rf "$plugins"
+
 # --- Neovim plugins and treesitter parser sources ----------------------------
 # Runs the downloaded nvim with the repo's config and a separate data dir, so
 # your own ~/.local/share/nvim is not touched.

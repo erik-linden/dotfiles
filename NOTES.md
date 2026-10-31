@@ -59,8 +59,10 @@ Decisions, open questions and ideas for this setup. Newest first.
   workspace-names.py names a yazi window "yazi <folder>" (yazi sets the
   title "Yazi: <folder>"). ranger was removed from the apt list.
 * yazi git status: `.config/yazi/{yazi.toml,init.lua,theme.toml}` use the
-  git plugin (`ya pkg add yazi-rs/plugins:git`, a SETUP.md step; not in the
-  offline bundle). init.lua loads it inside `pcall`, so yazi still starts
+  git plugin (`ya pkg add yazi-rs/plugins:git`, a SETUP.md step; the offline
+  bundle has the plugin folder from the newest commit, copied by
+  install-bundle.sh without `ya pkg`'s package.toml, which yazi doesn't
+  need to run it). init.lua loads it inside `pcall`, so yazi still starts
   without it. file-list names the three files, not the folder, because
   `ya pkg` puts the downloaded plugin in it.
 * up-or-search.fish (Up also loading other terminals' history via `history
