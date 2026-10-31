@@ -60,7 +60,7 @@ Decisions, open questions and ideas for this setup. Newest first.
   title "Yazi: <folder>"). ranger was removed from the apt list.
 * Default image viewer: installing imagemagick registered `display` as the
   xdg default for images (Nautilus and yazi use it). `feh-folder.desktop`
-  (`feh --scale-down --start-at %f`, which loads the image's whole folder) is
+  (`feh --scale-down --image-bg black --start-at %f`, which loads the image's whole folder) is
   now the default, set by a SETUP.md step (`xdg-mime default`, not a tracked
   mimeapps.list, which other programs rewrite). imagemagick stays: `convert`
   and `montage`.

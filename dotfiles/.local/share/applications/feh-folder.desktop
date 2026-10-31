@@ -3,8 +3,9 @@ Type=Application
 Name=feh (whole folder)
 Comment=Image viewer that starts at the opened image and steps through its folder
 # --start-at makes feh load the folder of the image (plain `feh file` shows
-# only that file); --scale-down fits big images in the window
-Exec=feh --scale-down --start-at %f
+# only that file); --scale-down fits big images in the window; --image-bg
+# black is the background around them
+Exec=feh --scale-down --image-bg black --start-at %f
 Icon=feh
 Terminal=false
 NoDisplay=true
