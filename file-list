@@ -25,6 +25,7 @@
 .config/dunst/dunstrc
 .config/xdg-desktop-portal/i3-portals.conf
 .config/qt5ct/
+.local/share/applications/feh-folder.desktop
 
 # Terminal and tools
 .config/kitty/kitty.conf

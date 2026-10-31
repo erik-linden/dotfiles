@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=feh (whole folder)
+Comment=Image viewer that starts at the opened image and steps through its folder
+# --start-at makes feh load the folder of the image (plain `feh file` shows
+# only that file); --scale-down fits big images in the window
+Exec=feh --scale-down --start-at %f
+Icon=feh
+Terminal=false
+NoDisplay=true
+MimeType=image/jpeg;image/png;image/gif;image/tiff;image/bmp;image/webp;

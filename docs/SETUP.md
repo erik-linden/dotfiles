@@ -379,6 +379,18 @@ Logs: `~/.cache/i3-autostart.log`, `~/.cache/polybar-*.log`.
 
 **Wallpaper:** put it in `~/Pictures/wallpaper.jpg`.
 
+**Image viewer.** ImageMagick (section 2) makes its own `display` the default
+for images, which Nautilus and yazi then use; it is awkward for zooming and
+for moving between images. This sets feh as the default instead, through
+`feh-folder.desktop` (copied by `copy_to_home.py`; it makes feh load the whole
+folder of the image you opened, so n/p or the arrow keys go to the next and
+previous image; `?` shows feh's keys):
+
+```bash
+update-desktop-database ~/.local/share/applications
+xdg-mime default feh-folder.desktop image/png image/jpeg image/gif image/webp image/bmp image/tiff
+```
+
 **Dark mode for GTK apps** (file dialogs, pavucontrol, Nautilus...). No
 theme to install; Ubuntu ships dark variants. The settings daemon started
 by `autostart.sh` passes this on to the apps:

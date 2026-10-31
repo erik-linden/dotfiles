@@ -58,6 +58,12 @@ Decisions, open questions and ideas for this setup. Newest first.
   needs a plugin from `ya pkg` (internet): added after all, see below.
   workspace-names.py names a yazi window "yazi <folder>" (yazi sets the
   title "Yazi: <folder>"). ranger was removed from the apt list.
+* Default image viewer: installing imagemagick registered `display` as the
+  xdg default for images (Nautilus and yazi use it). `feh-folder.desktop`
+  (`feh --scale-down --start-at %f`, which loads the image's whole folder) is
+  now the default, set by a SETUP.md step (`xdg-mime default`, not a tracked
+  mimeapps.list, which other programs rewrite). imagemagick stays: `convert`
+  and `montage`.
 * yazi git status: `.config/yazi/{yazi.toml,init.lua,theme.toml}` use the
   git plugin (`ya pkg add yazi-rs/plugins:git`, a SETUP.md step; the offline
   bundle has the plugin folder from the newest commit, copied by
