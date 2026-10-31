@@ -12,7 +12,6 @@
 .config/fish/functions/glow.fish
 .config/fish/functions/h.fish
 .config/fish/functions/rcd.fish
-.config/fish/functions/up-or-search.fish
 .config/starship.toml
 
 # Desktop

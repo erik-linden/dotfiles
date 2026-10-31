@@ -115,9 +115,9 @@ Press `,` and wait: a popup lists all leader mappings (`,s` search, `,g` git).
 | Keys | Action |
 |---|---|
 | `Tab` | Complete (`Tab` again for a menu) |
-| `Up` | History search for what's typed so far |
+| `Up` | History search for what's typed so far, in this terminal's history |
 | `→` or `Ctrl+f` | Accept the grey suggestion |
-| `Ctrl+r` / `Ctrl+p` | Fuzzy find in history / a file path (like `Ctrl+p` in nvim; `Ctrl+t` works too) |
+| `Ctrl+r` / `Ctrl+p` | Fuzzy find in history (all terminals) / a file path (like `Ctrl+p` in nvim; `Ctrl+t` works too) |
 | `Alt+c` | **Fuzzy cd** into a subdirectory |
 | `Alt+v` | **Edit the command line in nvim** (for long commands; fish's `Alt+e` is taken by i3) |
 | `jk` | Normal (vi) mode |

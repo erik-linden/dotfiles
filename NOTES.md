@@ -47,6 +47,9 @@ Decisions, open questions and ideas for this setup. Newest first.
   don't move on focus change. A kitty window with only a shell is named
   after its folder's last part (from the title fish sets).
 * starship: `[package]` disabled.
+* up-or-search.fish (Up also loading other terminals' history via `history
+  merge`) is removed: Up is fish's own, so it follows this terminal's
+  history, and `Ctrl+r` (fzf) finds commands from all terminals.
 * `LESS=-FRXS` (was `-FR`): `-X` so short output stays on screen after
   quitting (the missing X is why `git lg` output vanished), `-S` so long
   lines are cut instead of wrapped. Costs: with `-X` the mouse wheel scrolls
@@ -84,8 +87,7 @@ Decisions, open questions and ideas for this setup. Newest first.
 * Stale docs fixed: delta's fallback (SETUP.md said git breaks without
   it), xss-lock "idle", the kitty update check comment, pip.conf's
   `--site` (that is per environment), default-jdk unexplained, and two
-  ideas below that were done or outdated. up-or-search.fish says why it
-  replaces fish's own (one added `history merge`).
+  ideas below that were done or outdated.
 * **btop.conf is no longer in the repo**: btop rewrites the whole file
   (adding every option a newer btop knows), so copy_to_home.py always saw
   a difference. SETUP.md section 2 sets the three settings that matter
