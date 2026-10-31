@@ -10,3 +10,14 @@ untracked = { fg = "cyan" }
 deleted   = { fg = "red" }
 updated   = { fg = "blue" }
 ignored   = { fg = "darkgray" }
+
+# Status bar: the corner blocks. By default the text is the terminal's normal
+# text color on blue (and blue on light grey), which is hard to read. Dark text
+# on the colored block, colored text on the dark one.
+[mode]
+normal_main = { fg = "black", bg = "blue", bold = true }
+normal_alt  = { fg = "blue", bg = "black" }
+select_main = { fg = "black", bg = "red", bold = true }
+select_alt  = { fg = "red", bg = "black" }
+unset_main  = { fg = "black", bg = "red", bold = true }
+unset_alt   = { fg = "red", bg = "black" }
