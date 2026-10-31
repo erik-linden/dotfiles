@@ -55,9 +55,14 @@ Decisions, open questions and ideas for this setup. Newest first.
   `ya` from the musl release zip (`unzip` needed, in the apt list) into
   `~/.local/bin`; also in the offline bundle. `y` (fish) replaces `rcd`:
   starts yazi and cds to where it was left. Not done: yazi's git status
-  needs a plugin from `ya pkg` (internet), left out.
+  needs a plugin from `ya pkg` (internet): added after all, see below.
   workspace-names.py names a yazi window "yazi <folder>" (yazi sets the
   title "Yazi: <folder>"). ranger was removed from the apt list.
+* yazi git status: `.config/yazi/{yazi.toml,init.lua,theme.toml}` use the
+  git plugin (`ya pkg add yazi-rs/plugins:git`, a SETUP.md step; not in the
+  offline bundle). init.lua loads it inside `pcall`, so yazi still starts
+  without it. file-list names the three files, not the folder, because
+  `ya pkg` puts the downloaded plugin in it.
 * up-or-search.fish (Up also loading other terminals' history via `history
   merge`) is removed: Up is fish's own, so it follows this terminal's
   history, and `Ctrl+r` (fzf) finds commands from all terminals.

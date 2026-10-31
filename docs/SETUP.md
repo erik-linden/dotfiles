@@ -251,6 +251,9 @@ curl -fL "$(curl -fsSL https://api.github.com/repos/charmbracelet/glow/releases/
 f=$(mktemp) && curl -fL -o "$f" "$(curl -fsSL https://api.github.com/repos/sxyazi/yazi/releases/latest \
     | grep -o 'https://[^"]*yazi-x86_64-unknown-linux-musl\.zip')" \
     && unzip -jo "$f" '*/yazi' '*/ya' -d ~/.local/bin; rm -f "$f"
+# yazi's git plugin (git status in the file list; set up by the dotfiles'
+# yazi config), cloned from GitHub into ~/.config/yazi/plugins
+ya pkg add yazi-rs/plugins:git
 
 # starship
 curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
@@ -271,6 +274,9 @@ curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBra
     | tar xJ -C ~/.local/share/fonts/JetBrainsMono
 fc-cache -f
 ```
+
+yazi's git plugin is the one part that isn't in the offline bundle (`ya pkg`
+needs GitHub). Without it yazi works, without the git status signs.
 
 Neovim installs its plugins on the first start (the versions in
 `lazy-lock.json`), then downloads and builds the treesitter parsers in the

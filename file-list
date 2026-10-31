@@ -28,6 +28,10 @@
 
 # Terminal and tools
 .config/kitty/kitty.conf
+# (not the whole folder: `ya pkg` puts downloaded plugins in it)
+.config/yazi/init.lua
+.config/yazi/theme.toml
+.config/yazi/yazi.toml
 .tmux.conf
 .gitconfig
 

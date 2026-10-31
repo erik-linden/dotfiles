@@ -1,0 +1,14 @@
+# yazi settings (only what differs from yazi's defaults)
+# Reference: https://yazi-rs.github.io/docs/configuration/yazi
+
+# Git status next to the files: needs the git plugin (docs/SETUP.md,
+# `ya pkg add yazi-rs/plugins:git`), set up in init.lua.
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"

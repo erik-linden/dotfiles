@@ -1,0 +1,12 @@
+# yazi colors (only what differs from yazi's defaults, which use the
+# terminal's colors, see docs/palette.md)
+
+# Git status signs. Named colors come from the terminal's palette.
+[git]
+unstaged  = { fg = "yellow" }
+staged    = { fg = "green" }
+added     = { fg = "green" }
+untracked = { fg = "cyan" }
+deleted   = { fg = "red" }
+updated   = { fg = "blue" }
+ignored   = { fg = "darkgray" }
