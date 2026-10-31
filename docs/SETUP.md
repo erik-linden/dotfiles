@@ -125,15 +125,18 @@ The desktop itself (i3, polybar...) is installed in section 6.
 # Terminal tools
 #   bat: colored file viewer, also for --help and man pages, btop: system
 #   monitor, curl: downloads, expect: provides `unbuffer`, fd-find: fast
-#   `find` (command `fdfind`, used by fzf-lua), fish: the shell, git-delta:
+#   `find` (command `fdfind`, linked as `fd` below; used by fzf-lua), fish: the shell, git-delta:
 #   nicer git diffs, jq: query and pretty-print JSON, kitty: terminal,
 #   ranger: file manager, ripgrep: fast grep (`rg`, used by fzf and nvim),
 #   tmux: terminal multiplexer, tree: directory tree, xclip: clipboard for
 #   tmux, zoxide: `z` to jump to directories
 sudo apt install bat btop curl expect fd-find fish git-delta jq kitty ranger ripgrep tmux tree xclip zoxide
 
-# Ubuntu calls bat `batcat` (the name was taken); make `bat` work too
-mkdir -p ~/.local/bin && ln -sf /usr/bin/batcat ~/.local/bin/bat
+# Ubuntu calls bat `batcat` and fd `fdfind` (the names were taken); make
+# `bat` and `fd` work too
+mkdir -p ~/.local/bin
+ln -sf /usr/bin/batcat ~/.local/bin/bat
+ln -sf /usr/bin/fdfind ~/.local/bin/fd
 
 # btop: its built-in Gruvbox Material theme, on the terminal's own
 # background, and h/j/k/l to move around. (btop.conf isn't in the dotfiles:
