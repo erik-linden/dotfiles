@@ -8,7 +8,7 @@ internet** (for example one that only reaches internal package mirrors) say so.
 
 1. **apt**, if the Ubuntu version is new enough. Without internet, through
    the apt mirror.
-2. **Tools that apt doesn't have, or has too old** (Neovim, fzf, glow,
+2. **Tools that apt doesn't have, or has too old** (Neovim, fzf, glow, yazi,
    starship, tree-sitter, uv, pixi, Rust, the font; also Fiji), section 5. With
    internet, each tool's own installer. Without internet, the **offline
    bundle**: one script downloads everything on a machine with internet,
@@ -23,7 +23,7 @@ in your home folder, without sudo:
    so the paths match its documentation: pixi (`~/.pixi/bin`), uv
    (`~/.local/bin`), rustup (`~/.cargo`).
    The offline bundle uses the same places.
-2. Otherwise, a **single file** (fzf, glow, starship, tree-sitter, bazel) goes
+2. Otherwise, a **single file** (fzf, glow, yazi, starship, tree-sitter, bazel) goes
    straight into `~/.local/bin`, which `.profile` puts on `PATH`,
 3. and a **folder** (Neovim, Fiji) goes into `~/.local/opt/<name>`,
    with a link to its executable in `~/.local/bin`. Updating means replacing
@@ -125,12 +125,17 @@ The desktop itself (i3, polybar...) is installed in section 6.
 # Terminal tools
 #   bat: colored file viewer, also for --help and man pages, btop: system
 #   monitor, curl: downloads, expect: provides `unbuffer`, fd-find: fast
-#   `find` (command `fdfind`, linked as `fd` below; used by fzf-lua), fish: the shell, git-delta:
-#   nicer git diffs, jq: query and pretty-print JSON, kitty: terminal,
-#   ranger: file manager, ripgrep: fast grep (`rg`, used by fzf and nvim),
-#   tmux: terminal multiplexer, tree: directory tree, xclip: clipboard for
-#   tmux, zoxide: `z` to jump to directories
-sudo apt install bat btop curl expect fd-find fish git-delta jq kitty ranger ripgrep tmux tree xclip zoxide
+#   `find` (command `fdfind`, linked as `fd` below; used by fzf-lua), fish:
+#   the shell, git-delta: nicer git diffs, jq: query and pretty-print JSON,
+#   kitty: terminal, ripgrep: fast grep (`rg`, used by fzf and nvim), tmux:
+#   terminal multiplexer, tree: directory tree, unzip: for the yazi download
+#   in section 5, xclip: clipboard for tmux, zoxide: `z` to jump to
+#   directories
+sudo apt install bat btop curl expect fd-find fish git-delta jq kitty ripgrep tmux tree unzip xclip zoxide
+
+# Optional, for yazi's previews: poppler-utils (PDF), ffmpeg (video),
+# imagemagick (SVG, HEIC), 7zip (archives)
+sudo apt install poppler-utils ffmpeg imagemagick 7zip
 
 # Ubuntu calls bat `batcat` and fd `fdfind` (the names were taken); make
 # `bat` and `fd` work too
@@ -211,8 +216,8 @@ files on the machine, run `./copy_to_repo.py` and check `git diff`.
 ## 5. Tools that apt doesn't have, or has too old
 
 Neovim 0.11+ (apt: 0.9), fzf 0.48+ (apt: 0.44; fish needs
-0.48), glow (shows markdown files formatted: `glow -p README.md`),
-starship, tree-sitter (builds Neovim's parsers), uv, pixi, Rust and the
+0.48), glow (shows markdown files formatted: `glow -p README.md`), yazi
+(file manager with image previews: `y`), starship, tree-sitter (builds Neovim's parsers), uv, pixi, Rust and the
 JetBrains Mono Nerd Font. All go into your home folder, no sudo. (Fiji is
 in section 10; without internet, the bundle below has it too.) The dotfiles
 already put them on `PATH`, so the installers are told not to edit
@@ -241,6 +246,11 @@ curl -fL "$(curl -fsSL https://api.github.com/repos/junegunn/fzf/releases/latest
 curl -fL "$(curl -fsSL https://api.github.com/repos/charmbracelet/glow/releases/latest \
     | grep -o 'https://[^"]*Linux_x86_64\.tar\.gz' | head -n1)" \
     | tar xz -C ~/.local/bin --strip-components=1 --wildcards '*/glow'
+
+# yazi (a zip with the programs yazi and ya, which can't be read from a pipe)
+f=$(mktemp) && curl -fL -o "$f" "$(curl -fsSL https://api.github.com/repos/sxyazi/yazi/releases/latest \
+    | grep -o 'https://[^"]*yazi-x86_64-unknown-linux-musl\.zip')" \
+    && unzip -jo "$f" '*/yazi' '*/ya' -d ~/.local/bin; rm -f "$f"
 
 # starship
 curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
@@ -276,7 +286,7 @@ On a Linux x86_64 machine **with internet** (with the dotfiles repo cloned):
 scripts/fetch-offline-bundle.sh ~/dotfiles-bundle
 ```
 
-This downloads Neovim, fzf, glow, starship, tree-sitter, uv, pixi, the font,
+This downloads Neovim, fzf, glow, yazi, starship, tree-sitter, uv, pixi, the font,
 Fiji, all Neovim plugins (`nvim-data.tar.gz`), and the source code of the
 treesitter parsers (`parser-sources.tar.gz`). It needs no compiler, and
 works on any Linux. It is about 0.85 GB, most of it Fiji; delete the files

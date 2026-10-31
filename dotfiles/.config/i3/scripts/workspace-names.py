@@ -41,7 +41,8 @@ TITLE_RULES = [
     ("kitty", r"^nvim (.+) \(.*\)$", r"vim \1"),    # vim and the file
     ("kitty", r"^nvim +\((.*)\)$", r"vim \1"),      # vim and the folder
     ("kitty", r"^n?vim\b", "vim"),                  # vim before it set a title
-    ("kitty", r"^(btop|htop|ranger)\b", r"\1"),
+    ("kitty", r"^(btop|htop)\b", r"\1"),
+    ("kitty", r"^Yazi: (.+)$", r"yazi \1"),        # yazi and its folder
     ("kitty", r"^ssh (\S+)", r"ssh \1"),            # ssh and the host
     ("kitty", r"^(?=[~/])(?:\S*/)?([^/\s]+)$", r"\1"),  # a folder: its last part
     (r"^org\.gnome\.Nautilus$", r"^(.+)$", r"files \1"),

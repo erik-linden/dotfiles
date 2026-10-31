@@ -47,6 +47,17 @@ Decisions, open questions and ideas for this setup. Newest first.
   don't move on focus change. A kitty window with only a shell is named
   after its folder's last part (from the title fish sets).
 * starship: `[package]` disabled.
+* **ranger replaced by yazi** (ranger's kitty image previews overdrew the
+  frame lines for a few seconds; ranger is still maintained, but the
+  GitHub thread had no fix). yazi's defaults are used as they are (named
+  ANSI colors, vim-like keys, kitty previews, trash on `d`), so there is no
+  yazi config in the repo. Installed like glow: single files `yazi` and
+  `ya` from the musl release zip (`unzip` needed, in the apt list) into
+  `~/.local/bin`; also in the offline bundle. `y` (fish) replaces `rcd`:
+  starts yazi and cds to where it was left. Not done: yazi's git status
+  needs a plugin from `ya pkg` (internet), left out.
+  workspace-names.py names a yazi window "yazi <folder>" (yazi sets the
+  title "Yazi: <folder>"). ranger was removed from the apt list.
 * up-or-search.fish (Up also loading other terminals' history via `history
   merge`) is removed: Up is fish's own, so it follows this terminal's
   history, and `Ctrl+r` (fzf) finds commands from all terminals.

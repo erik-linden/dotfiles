@@ -14,7 +14,7 @@
 #   ~/.local/opt/Fiji                       Fiji
 #   ~/.local/bin                            links to nvim and fiji, and the
 #                                           single-file fzf, glow,
-#                                           starship, tree-sitter, uv, uvx
+#                                           yazi, ya, starship, tree-sitter, uv, uvx
 #   ~/.local/share/fonts/JetBrainsMono      font
 #   ~/.local/share/nvim                     Neovim plugins, parser sources, and
 #                                           the parsers, built here (needs a
@@ -43,6 +43,15 @@ fi
 if have glow-linux_x86_64.tar.gz; then
     # (inside a folder named after the version)
     tar xzf glow-linux_x86_64.tar.gz -C "$bin" --strip-components=1 --wildcards '*/glow'
+fi
+
+if have yazi-linux-musl.zip; then
+    if command -v unzip >/dev/null; then
+        # (-j: no folder; the zip has a folder named after the version)
+        unzip -joq yazi-linux-musl.zip '*/yazi' '*/ya' -d "$bin"
+    else
+        echo "    unzip missing (sudo apt install unzip), yazi not installed."
+    fi
 fi
 
 if have starship.tar.gz; then
@@ -132,9 +141,10 @@ fi
 
 echo
 echo "Done. Make sure $bin is on PATH (log out and in again if it was just created)."
-for cmd in nvim fzf glow starship tree-sitter uv pixi; do
+# (first line with a number: yazi starts with its name on a line of its own)
+for cmd in nvim fzf glow yazi starship tree-sitter uv pixi; do
     if command -v "$cmd" >/dev/null; then
-        printf '  %-12s %s\n' "$cmd" "$("$cmd" --version 2>/dev/null | head -n1)"
+        printf '  %-12s %s\n' "$cmd" "$("$cmd" --version 2>/dev/null | grep -m1 '[0-9]' | sed 's/^ *//')"
     fi
 done
 # (Fiji is a GUI program: only check that it is there)

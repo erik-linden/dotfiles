@@ -122,7 +122,7 @@ Press `,` and wait: a popup lists all leader mappings (`,s` search, `,g` git).
 | `Alt+v` | **Edit the command line in nvim** (for long commands; fish's `Alt+e` is taken by i3) |
 | `jk` | Normal (vi) mode |
 | `z <part of name>` / `zi` | Jump to a frequently used directory (zoxide) / pick one |
-| `rcd` | ranger, and stay in its directory on quit |
+| `y` | yazi (file manager), and stay in its directory on quit |
 | `h <command>` | **The command's `--help` in color**, paged (e.g. `h docker run`; fish's own `help` is its docs) |
 | `bat <file>` | Show a file with syntax highlighting (`q` quits) |
 | `cmd --color=always \| less`, `unbuffer cmd \| less` | Keep colors when piping into `less` |
@@ -140,20 +140,24 @@ Press `,` and wait: a popup lists all leader mappings (`,s` search, `,g` git).
 | Right-click | Copy the selection. In nvim, right-click opens nvim's menu, which has Copy |
 | Middle click | Paste the last selected text |
 
-## ranger
+## yazi
 
-`?` shows help, `:` gives a command line with tab completion. Not obvious:
+`~` or `F1` shows all keys. Mostly vim-like (`h`/`l` go up/into, `j`/`k` move). Not obvious:
 
 | Keys | Action |
 |---|---|
-| `Space` | Select (then `yy` copy / `dd` cut / `dD` delete act on all selected) |
-| `pp` | Paste |
-| `cw` / `a` | Rename / rename before the extension |
-| `r` | Open with... |
-| `zh` | Show hidden files |
-| `S` | Shell in this directory (`exit` to return) |
-| `m<key>` / `` `<key> `` | Set / jump to bookmark |
-| `yp` | Copy the file's path |
+| `Space` / `Ctrl+a` | Select / select all (then `y` copy / `x` cut / `d` trash / `D` delete act on all selected) |
+| `p` | Paste |
+| `r` / `a` | Rename (cursor before the extension) / create (end the name with `/` for a folder) |
+| `o` or `Enter` / `O` | Open / open with... |
+| `.` | Show hidden files |
+| `;` / `:` | Run a shell command / and wait for it |
+| `z` / `Z` | Jump to a file or folder with fzf / to a folder with zoxide |
+| `s` / `S` | Search file names (fd) / file contents (ripgrep) |
+| `f` / `/` | Filter the list / find (`n`/`N` next/previous) |
+| `g` + `h`, `c`, `d` | Go to home, `~/.config`, `~/Downloads` |
+| `cc` / `cd` | Copy the file's path / its folder's path |
+| `q` / `Q` | Quit (`y` stays in the folder) / quit without that |
 
 ## Known conflicts
 

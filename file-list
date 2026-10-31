@@ -11,7 +11,7 @@
 .config/fish/functions/fish_user_key_bindings.fish
 .config/fish/functions/glow.fish
 .config/fish/functions/h.fish
-.config/fish/functions/rcd.fish
+.config/fish/functions/y.fish
 .config/starship.toml
 
 # Desktop
@@ -29,7 +29,6 @@
 # Terminal and tools
 .config/kitty/kitty.conf
 .tmux.conf
-.config/ranger/rc.conf
 .gitconfig
 
 # Editors

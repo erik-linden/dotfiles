@@ -40,6 +40,7 @@ gh=https://github.com
 fetch "$gh/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz" nvim-linux-x86_64.tar.gz
 fetch "$(gh_latest junegunn/fzf 'linux_amd64\.tar\.gz$')" fzf-linux_amd64.tar.gz
 fetch "$(gh_latest charmbracelet/glow 'Linux_x86_64\.tar\.gz$')" glow-linux_x86_64.tar.gz
+fetch "$(gh_latest sxyazi/yazi 'yazi-x86_64-unknown-linux-musl\.zip$')" yazi-linux-musl.zip
 fetch "$gh/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-musl.tar.gz" starship.tar.gz
 fetch "$gh/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-x64.gz" tree-sitter-linux-x64.gz
 fetch "$gh/astral-sh/uv/releases/latest/download/uv-x86_64-unknown-linux-gnu.tar.gz" uv.tar.gz
