@@ -16,6 +16,7 @@ vim.g.loaded_netrwPlugin = 1
 opt.termguicolors = true
 opt.background = "dark"
 
+opt.shortmess:append("I")   -- No startup message
 opt.updatetime = 100        -- More frequent updates (git signs, diagnostics)
 opt.number = true           -- Show line numbers
 opt.cursorline = true       -- Highlight the current line
