@@ -14,7 +14,7 @@ JetBrains Mono Nerd Font and the Gruvbox Material Dark Hard colors.
 | `docs/SETUP.md` | Setting up a new machine |
 | `docs/keybindings.md` | Key bindings across i3, kitty, tmux, nvim, fish, rofi |
 | `docs/palette.md` | The color palette and where each color is used |
-| `NOTES.md` | Decisions, open questions, ideas, testing checklist |
+| `NOTES.md` | Constraints, decisions, open questions, ideas |
 
 To add a config file: put it under `dotfiles/` and add its path (or its
 directory, ending in `/`) to `file-list`.

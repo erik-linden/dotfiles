@@ -2,13 +2,10 @@
 
 Read NOTES.md first (constraints, decisions, open questions) and README.md.
 
-* Work happens on an Ubuntu 24.04 machine with git, so changes can be
-  tested before they are committed. Configs should still tolerate missing
-  programs: not every machine has everything installed.
-* Target versions are what Ubuntu 24.04 apt ships (i3 4.23, polybar 3.7,
-  picom 10, rofi 1.7, dunst 1.9, tmux 3.4, fish 3.7, kitty 0.32), except for
-  tools installed from the offline bundle or their own installers (Neovim
-  0.11+, fzf, glow, yazi, starship, tree-sitter, uv, pixi).
+* Configs should still tolerate missing programs: not every machine has
+  everything installed.
+* Target versions are what Ubuntu 24.04 apt ships, except for tools
+  installed from the offline bundle or their own installers.
 * Machines with and without internet are both supported. Don't hard-code
   "no internet" into configs; offline-only steps belong in docs/SETUP.md,
   marked as such.
@@ -19,7 +16,9 @@ Read NOTES.md first (constraints, decisions, open questions) and README.md.
 * Colors come from docs/palette.md. Terminal programs should use the
   terminal's colors (named ANSI colors) where they can, instead of hex values.
 * Update docs/keybindings.md when bindings change; it only lists keys that
-  can't be discovered in the programs themselves (see NOTES.md, round 4).
-  Don't change the user's core bindings.
-* The user maintains this without Claude: prefer plain, commented configs
-  over clever ones, and record decisions in NOTES.md.
+  can't be discovered in the programs themselves. Don't change the user's
+  core bindings.
+* The user also edits this by hand: prefer plain, commented configs over
+  clever ones.
+* NOTES.md only holds what still applies. When a decision changes, update or
+  remove its entry; history and test results go in commit messages.
