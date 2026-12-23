@@ -4,6 +4,9 @@ Manual steps for Ubuntu 24.04 with i3. Follow the sections top to bottom,
 skipping what doesn't apply. Steps that only apply to a machine **without
 internet** (for example one that only reaches internal package mirrors) say so.
 
+Run the commands in **bash**: kitty opens fish, which can't run all of them,
+so type `bash` first there.
+
 **Where software comes from, in order of preference:**
 
 1. **apt**, if the Ubuntu version is new enough. Without internet, through
@@ -114,7 +117,7 @@ and whether it is a `sparse+https://` registry)
 # registry = "sparse+https://<crates-mirror>/"
 ```
 
-If uv or pixi still complain about certificates, point them at the system store:
+If uv or pixi still complain about certificates, point them at the system store (in fish):
 `set -Ux SSL_CERT_FILE /etc/ssl/certs/ca-certificates.crt`
 
 ## 2. Packages from apt
@@ -253,7 +256,7 @@ f=$(mktemp) && curl -fL -o "$f" "$(curl -fsSL https://api.github.com/repos/sxyaz
     && unzip -jo "$f" '*/yazi' '*/ya' -d ~/.local/bin; rm -f "$f"
 # yazi's git plugin (git status in the file list; set up by the dotfiles'
 # yazi config), cloned from GitHub into ~/.config/yazi/plugins
-ya pkg add yazi-rs/plugins:git
+~/.local/bin/ya pkg add yazi-rs/plugins:git
 
 # starship
 curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin

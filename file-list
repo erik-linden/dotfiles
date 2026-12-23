@@ -31,6 +31,7 @@
 
 # Terminal and tools
 .config/kitty/kitty.conf
+.config/glow/gruvbox-material-dark.json
 # (not the whole folder: `ya pkg` puts downloaded plugins in it)
 .config/yazi/init.lua
 .config/yazi/theme.toml

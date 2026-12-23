@@ -69,7 +69,7 @@ color7  #d4be98   color15 #ddc7a1
 * **Focused / active** = `#473c29` background with `#d8a657` (yellow) accents.
 * **Urgent / error** = `#ea6962` (red) background with `#1d2021` text.
 * **Borders** = `#504945`.
-* Font everywhere: **JetBrainsMono Nerd Font**, size 10 (rofi 11).
+* Font everywhere: **JetBrainsMono Nerd Font**, size 10 (i3 and polybar 9, rofi 11).
 
 ## Where colors live
 
